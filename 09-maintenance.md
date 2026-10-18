@@ -14,26 +14,25 @@ fidèlement, pas anticiper des fonctionnalités non implémentées.
 
 | Changement | Pages à mettre à jour |
 | --- | --- |
-| Nouvelle route API / nouveau payload | [04-api.md](04-api), page métier concernée, [README](Home) |
-| Nouvelle règle métier | [03-domaines-metier.md](03-domaines-metier), [04-api.md](04-api) |
-| Nouvelle table / colonne / migration | [05-base-de-donnees.md](05-base-de-donnees), [08-exploitation.md](08-exploitation) si sauvegarde impactée |
-| Nouvelle variable d'environnement | [08-exploitation.md](08-exploitation), `.env.example`, `README.md` |
-| Changement Docker / ports / volumes | [02-installation.md](02-installation), [08-exploitation.md](08-exploitation) |
-| Nouvelle page ou nouveau flux frontend | [06-frontend.md](06-frontend), [03-domaines-metier.md](03-domaines-metier) |
-| Changement du sous-système LaTeX | [07-modeles-latex.md](07-modeles-latex), [03-domaines-metier.md](03-domaines-metier), [08-exploitation.md](08-exploitation) |
-| Nouvel export CSV | [03-domaines-metier.md](03-domaines-metier), [04-api.md](04-api), `scenario/README.md` |
-| Changement de rôle / sécurité | [03-domaines-metier.md](03-domaines-metier), [04-api.md](04-api), [08-exploitation.md](08-exploitation) |
-| Nouveau script de seed/vérification | [02-installation.md](02-installation), `scenario/README.md` |
-| Nouvelle limite ou dette technique | [10-feuille-de-route.md](10-feuille-de-route) |
-| Changement de la publication GitHub Wiki | Cette page, `.github/workflows/sync-wiki.yml`, `tools/sync-github-wiki.sh` |
+| Nouvelle route API / nouveau payload | [04-api.md](./04-api.md), page métier concernée, [README](./README.md) |
+| Nouvelle règle métier | [03-domaines-metier.md](./03-domaines-metier.md), [04-api.md](./04-api.md) |
+| Nouvelle table / colonne / migration | [05-base-de-donnees.md](./05-base-de-donnees.md), [08-exploitation.md](./08-exploitation.md) si sauvegarde impactée |
+| Nouvelle variable d'environnement | [08-exploitation.md](./08-exploitation.md), `.env.example`, `README.md` |
+| Changement Docker / ports / volumes | [02-installation.md](./02-installation.md), [08-exploitation.md](./08-exploitation.md) |
+| Nouvelle page ou nouveau flux frontend | [06-frontend.md](./06-frontend.md), [03-domaines-metier.md](./03-domaines-metier.md) |
+| Changement du sous-système LaTeX | [07-modeles-latex.md](./07-modeles-latex.md), [03-domaines-metier.md](./03-domaines-metier.md), [08-exploitation.md](./08-exploitation.md) |
+| Nouvel export CSV | [03-domaines-metier.md](./03-domaines-metier.md), [04-api.md](./04-api.md), `scenario/README.md` |
+| Changement de rôle / sécurité | [03-domaines-metier.md](./03-domaines-metier.md), [04-api.md](./04-api.md), [08-exploitation.md](./08-exploitation.md) |
+| Nouveau script de seed/vérification | [02-installation.md](./02-installation.md), `scenario/README.md` |
+| Nouvelle limite ou dette technique | [10-feuille-de-route.md](./10-feuille-de-route.md) |
 
 ## Checklist avant de terminer un changement
 
 - [ ] La page principale du domaine est à jour.
-- [ ] Les routes/payloads modifiés apparaissent dans [04-api.md](04-api).
+- [ ] Les routes/payloads modifiés apparaissent dans [04-api.md](./04-api.md).
 - [ ] Les nouvelles variables d'environnement sont dans `.env.example` et
-      [08-exploitation.md](08-exploitation).
-- [ ] Les migrations sont listées dans [05-base-de-donnees.md](05-base-de-donnees).
+      [08-exploitation.md](./08-exploitation.md).
+- [ ] Les migrations sont listées dans [05-base-de-donnees.md](./05-base-de-donnees.md).
 - [ ] Les commandes de test/scénario sont toujours exactes.
 - [ ] Les liens Markdown relatifs fonctionnent.
 - [ ] Aucun secret, identifiant de tenant ou donnée personnelle n'est ajouté.
@@ -56,7 +55,7 @@ fidèlement, pas anticiper des fonctionnalités non implémentées.
 
 ### Routes
 
-Comparer l'inventaire OpenAPI et le tableau de [04-api.md](04-api) :
+Comparer l'inventaire OpenAPI et le tableau de [04-api.md](./04-api.md) :
 
 ```sh
 cd backend
@@ -74,7 +73,7 @@ il doit être mis à jour à chaque ajout/suppression de route.
 
 `backend/tests/test_docs.py` vérifie automatiquement :
 
-- que chaque route OpenAPI apparaît dans [04-api.md](04-api) ;
+- que chaque route OpenAPI apparaît dans [04-api.md](./04-api.md) ;
 - que tous les liens relatifs du wiki pointent vers un fichier existant ;
 - que chaque page `doc/*.md` est listée dans l'index.
 
@@ -108,66 +107,6 @@ Vérifier que chaque variable utile est documentée et transmise par
 3. Ajouter les liens croisés depuis les pages voisines.
 4. Vérifier les exemples et les chemins.
 5. Mettre à jour la date de revue.
-
-## Publier sur le GitHub Wiki
-
-`doc/` est la source de vérité. Le Wiki GitHub est un dépôt Git séparé,
-`<repo>.wiki.git`, et ne peut pas pointer directement vers `doc/`.
-
-### Mise en place initiale
-
-1. Activer le Wiki dans **Settings → General → Features → Wikis**.
-2. Créer une première page depuis l'onglet Wiki pour initialiser le dépôt Git
-   du wiki.
-3. Créer un token GitHub **classique** avec le scope `repo`.
-4. L'ajouter comme secret Actions `WIKI_TOKEN` dans le dépôt principal.
-
-Le `GITHUB_TOKEN` fourni par défaut aux Actions ne peut pas pousser vers le
-dépôt wiki ; un PAT est nécessaire.
-
-### Synchronisation automatique
-
-Le workflow [`.github/workflows/sync-wiki.yml`](https://github.com/requin-citron/haccpFlow/blob/main/.github/workflows/sync-wiki.yml)
-se déclenche sur un push vers `main` lorsque `doc/`, `tools/` ou le workflow
-change. Il clone le wiki, appelle `tools/sync-github-wiki.sh`, commit et pousse
-sur la branche du wiki (`master` en général).
-
-Il peut aussi être lancé manuellement depuis l'onglet **Actions**.
-
-### Synchronisation manuelle
-
-```sh
-git clone git@github.com:requin-citron/haccpFlow.wiki.git ../haccpFlow.wiki
-./tools/sync-github-wiki.sh ../haccpFlow.wiki --commit --push
-```
-
-Pour un wiki déjà cloné :
-
-```sh
-git -C ../haccpFlow.wiki pull
-./tools/sync-github-wiki.sh ../haccpFlow.wiki --commit --push
-```
-
-Le script :
-
-- copie `doc/README.md` en `Home.md` ;
-- copie toutes les pages `doc/NN-*.md` à la racine du wiki ;
-- réécrit les liens `./NN-page.md` en liens de pages wiki ;
-- transforme les liens vers le dépôt principal en URLs GitHub ;
-- génère `_Sidebar.md` depuis `tools/wiki-sidebar.md` ;
-- supprime les autres pages `.md` du wiki, sauf `_Sidebar.md` et `_Footer.md`.
-
-Ne pas éditer les pages directement dans le wiki : elles seraient écrasées à la
-prochaine synchronisation.
-
-### Diagnostic
-
-| Symptôme | Cause probable |
-| --- | --- |
-| `WIKI_TOKEN` manquant | Secret Actions non créé. |
-| `Wiki introuvable` | Wiki jamais initialisé : créer une première page. |
-| Push refusé | PAT sans scope `repo` ou expiré. |
-| Pages absentes | Le workflow ne s'est pas déclenché : lancer `workflow_dispatch` ou vérifier le chemin modifié. |
 
 ## Revue périodique
 

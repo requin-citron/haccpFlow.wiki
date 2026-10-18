@@ -44,7 +44,7 @@ flowchart LR
    paire. Un refresh token déjà révoqué révoque toute la famille (détection de
    rejeu).
 
-Voir [Frontend](06-frontend) et [API](04-api).
+Voir [Frontend](./06-frontend.md) et [API](./04-api.md).
 
 ### Lecture et écriture des données
 
@@ -73,7 +73,7 @@ responsable du contrôle d'accès et du `Content-Disposition`.
 7. Le PDF est stocké sur disque et un snapshot des valeurs est enregistré en
    base dans `generated_documents`.
 
-Détails : [Modèles LaTeX](07-modeles-latex).
+Détails : [Modèles LaTeX](./07-modeles-latex.md).
 
 ## Stockage
 

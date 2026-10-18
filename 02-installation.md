@@ -126,7 +126,7 @@ python3 scenario/seed_transport.py
 python3 scenario/seed_delivery_note.py
 ```
 
-Voir [scenario/README.md](https://github.com/requin-citron/haccpFlow/blob/main/scenario/README.md) pour le détail.
+Voir [scenario/README.md](../scenario/README.md) pour le détail.
 
 ## Vérifications
 

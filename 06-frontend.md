@@ -114,7 +114,7 @@ Ces handlers gardent le jeton côté serveur et propagent les erreurs
 3. Lire les données via `apiFetch` dans un composant serveur.
 4. Créer une Server Action ou un route handler pour les mutations.
 5. Gérer `401`, `403`, `409`, `422` et les codes métier.
-6. Mettre à jour [06-frontend.md](06-frontend) et la page métier.
+6. Mettre à jour [06-frontend.md](./06-frontend.md) et la page métier.
 7. Vérifier `yarn typecheck` et le scénario de pages.
 
 ## Qualité

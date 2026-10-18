@@ -137,7 +137,7 @@ Les révisions vivent dans `backend/alembic/versions/` :
    uv run alembic revision -m "description"
    ```
 3. Renseigner `down_revision` et les opérations `upgrade`/`downgrade`.
-4. Mettre à jour [05-base-de-donnees.md](05-base-de-donnees).
+4. Mettre à jour [05-base-de-donnees.md](./05-base-de-donnees.md).
 5. Lancer la suite d'intégration : les migrations sont appliquées sur une base
    jetable.
 6. Redémarrer le backend pour appliquer `alembic upgrade head`.
@@ -161,4 +161,4 @@ La base et les fichiers doivent être sauvegardés ensemble pour rester cohéren
 - `backend/data/templates/` ;
 - `backend/data/documents/`.
 
-Procédure : [Exploitation](08-exploitation).
+Procédure : [Exploitation](./08-exploitation.md).

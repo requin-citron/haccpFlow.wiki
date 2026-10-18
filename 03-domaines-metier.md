@@ -13,7 +13,7 @@ L'autorisation est **toujours** appliquée côté backend avec
 `Depends(require_role(...))`. L'interface masque les actions, mais ne constitue
 pas une barrière de sécurité.
 
-Tableau complet : [README — Rôles et accès](https://github.com/requin-citron/haccpFlow/blob/main/README.md#rôles-et-accès).
+Tableau complet : [README — Rôles et accès](../README.md#rôles-et-accès).
 
 ## Chaîne du froid
 

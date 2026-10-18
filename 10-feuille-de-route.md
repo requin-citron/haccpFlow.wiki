@@ -88,6 +88,6 @@
 
 ### Documentation
 
-- Maintenir la matrice de [Maintenance](09-maintenance) à chaque
+- Maintenir la matrice de [Maintenance](./09-maintenance.md) à chaque
   changement.
 - Ajouter une page dédiée dès qu'un domaine devient autonome.

@@ -189,7 +189,7 @@ variable présent dans les documents exportés.
 | `POST` | `/api/v1/templates/{template_id}/preview` | admin |
 | `POST` | `/api/v1/templates/{template_id}/generate` | admin, opérateur |
 
-Détails des payloads et du rendu : [Modèles LaTeX](07-modeles-latex).
+Détails des payloads et du rendu : [Modèles LaTeX](./07-modeles-latex.md).
 
 ## Documents générés
 
@@ -230,7 +230,7 @@ Content-Type: application/json
 {
   "values": {
     "bl_numero": "220826",
-    "client_nom": "Biocoop",
+    "client_nom": "Client Exemple",
     "lignes_produits": [
       { "designation": "Bocal A", "pots": 10, "prix": "3.95" }
     ]
@@ -264,4 +264,4 @@ curl -H "Authorization: Bearer $TOKEN" \
 4. Mettre à jour `backend/tests/test_openapi.py` (le test vérifie l'ensemble
    exact des chemins).
 5. Ajouter les tests d'API et, si nécessaire, un proxy Next.js.
-6. Mettre à jour [04-api.md](04-api) et la page métier concernée.
+6. Mettre à jour [04-api.md](./04-api.md) et la page métier concernée.
